@@ -35,7 +35,7 @@ Users can browse by flora, fauna or Australian state and open a detail page for 
 
 ## What I built
 
-I led the team of five — I set up and owned the repository, ran the meetings and kept the minutes, pulled together the final submission and wrote a good chunk of the report. On the code side, I designed and built the **search engine**: the part that turns whatever a user types into a structured, validated query.
+I led the team of five - I set up and owned the repository, ran the meetings and kept the minutes, pulled together the final submission and wrote a good chunk of the report. On the code side, I designed and built the **search engine**: the part that turns whatever a user types into a structured, validated query.
 
 **The query language.** I designed the grammar to be easy to type and easy for the team to build on. Semicolons chain extra filters:
 
@@ -54,7 +54,7 @@ NameSearch     ::= name = <string>
 
 **Tokenizer.** I built the `Token` type (23 token types as an enum) and the `Tokenizer`, which reads the raw search text, normalises it and emits tokens one at a time. It handles keywords, states, multi-word threat levels and free-text species names, and tells reserved words apart from arbitrary input. It's coded against an `ITokenizer` interface so the parser isn't tied to one implementation.
 
-**Parser.** I wrote the recursive-descent `Parser`, which checks a token stream against the grammar with a method per rule (`parseSpecies`, `parseLocation`, `parseThreat`, `parseName`). It raises two custom exceptions — `IllegalProductionException` when the query breaks the grammar (a name after a location, say) and `IllegalTokenException` when a value is invalid (`location = endangered`) — which become the friendly in-app messages like "Input does not follow grammar" and "No results found".
+**Parser.** I wrote the recursive-descent `Parser`, which checks a token stream against the grammar with a method per rule (`parseSpecies`, `parseLocation`, `parseThreat`, `parseName`). It raises two custom exceptions - `IllegalProductionException` when the query breaks the grammar (a name after a location, say) and `IllegalTokenException` when a value is invalid (`location = endangered`) - which become the friendly in-app messages like "Input does not follow grammar" and "No results found".
 
 **Design patterns.** A `SearchQueryFactory` uses method overloading to build the right query object from the parsed parts, which keeps object creation out of the parser and means a new kind of search is just a new class plus one factory method. A `TokenizerCollection` implements the Iterator pattern so a batch of queries can be traversed and parsed without the client code being coupled to the collection.
 
@@ -76,9 +76,9 @@ flowchart LR
 
 ## Tech stack
 
-**Language & platform** — Java, Android SDK (Activities, Intents, RecyclerView, SearchView), XML layouts
-**Backend** — Firebase Authentication, Cloud Firestore, Firebase Storage
-**Data** — XML (SAX parser) and JSON datasets scraped with Python
-**Tooling** — Android Studio, Gradle (Kotlin DSL), JUnit, Git
+**Language & platform** - Java, Android SDK (Activities, Intents, RecyclerView, SearchView), XML layouts
+**Backend** - Firebase Authentication, Cloud Firestore, Firebase Storage
+**Data** - XML (SAX parser) and JSON datasets scraped with Python
+**Tooling** - Android Studio, Gradle (Kotlin DSL), JUnit, Git
 
-This was where I first wrote a tokenizer and parser from a formal grammar, and it's stuck with me — getting a language to give people a helpful error instead of a crash is a surprising amount of the work. Leading five people to a fixed deadline, and merging everyone's branches in Git, taught me as much as the code did.
+This was where I first wrote a tokenizer and parser from a formal grammar, and it's stuck with me - getting a language to give people a helpful error instead of a crash is a surprising amount of the work. Leading five people to a fixed deadline, and merging everyone's branches in Git, taught me as much as the code did.
