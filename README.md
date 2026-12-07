@@ -97,7 +97,7 @@ NameSearch     ::= name = <string>
 
 ```mermaid
 flowchart LR
-    A["User types<br/><code>species = fauna; location = nsw</code>"] --> B[Tokenizer<br/>→ tokens]
+    A["User types<br/>species = fauna; location = nsw"] --> B[Tokenizer<br/>→ tokens]
     B --> C[Parser<br/>validates grammar]
     C -->|invalid| E[Custom exception<br/>→ Toast message]
     C --> D[SearchQueryFactory<br/>→ ISearchQuery]
